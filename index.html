@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Badminton Rotation Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Badminton Rotation</h1>
+            <p class="subtitle">Fair Play Generator</p>
+        </header>
+
+        <!-- SETUP VIEW -->
+        <div id="setup-view" class="view active">
+            <div class="card">
+                <div class="form-group">
+                    <label for="court-count">Number of Courts</label>
+                    <input type="number" id="court-count" value="2" min="1" max="10">
+                </div>
+
+                <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem;">
+                    <input type="checkbox" id="balance-courts" style="width: auto;">
+                    <label for="balance-courts" style="margin-bottom: 0; cursor: pointer;">Group Courts by Skill</label>
+                </div>
+
+                <div class="form-group">
+                    <label for="player-input">Players (One per line)</label>
+                    <textarea id="player-input" rows="10"
+                        placeholder="Enter player names and optional skill level (1-10)...">JC, 6
+Kevin, 6
+Wilson, 8
+Howard, 8
+Edison, 2
+Jenny, 2
+Pikas, 3
+長褲, 6
+Rock, 5</textarea>
+                    <div
+                        style="text-align: right; margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-secondary);">
+                        Count: <span id="player-count">0</span>
+                    </div>
+                </div>
+
+                <button id="start-btn" class="btn btn-primary">Start Session</button>
+            </div>
+        </div>
+
+        <!-- DASHBOARD VIEW -->
+        <div id="dashboard-view" class="view">
+            <div class="stats-bar">
+                <span>Round: <strong id="round-number">1</strong></span>
+                <span>Total Players: <strong id="total-players-display">0</strong></span>
+            </div>
+
+            <div id="courts-container" class="court-grid">
+                <!-- Courts will be generated here -->
+            </div>
+
+            <div class="waiting-list">
+                <div class="waiting-header">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>Resting / Up Next</span>
+                </div>
+                <div id="waiting-container" class="waiting-grid">
+                    <!-- Waiting players -->
+                </div>
+            </div>
+
+            <button id="next-round-btn" class="btn btn-primary next-round-btn">
+                Next Round
+                <svg style="margin-left: 8px;" width="20" height="20" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7">
+                    </path>
+                </svg>
+            </button>
+
+            <button id="end-session-btn" class="btn btn-secondary">End Session</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
